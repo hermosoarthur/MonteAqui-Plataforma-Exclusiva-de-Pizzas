@@ -285,17 +285,16 @@ function buildTexture(sauce: any, toppings: any[]): THREE.CanvasTexture {
 export function PizzaMesh({ dough, sauce, border, toppings }: { dough: any; sauce: any; border: any; toppings: any[] }) {
   const meshRef = useRef<THREE.Group>(null!);
 
-  const texture = useMemo(
-    () => buildTexture(sauce, toppings),
-    // Recompute only when sauce or toppings actually change
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [sauce?.id, toppings.map((t: any) => t.id).join(',')]
-  );
-
   const doughColor = dough?.name?.includes('Couve') ? '#c8d89a'
     : dough?.name?.includes('Glúten') ? '#e0d5c0'
     : '#c88a3a';
   const thickness = dough?.name?.includes('Pan') ? 0.38 : 0.18;
+
+  // Recompute texture when dough, sauce, or toppings change
+  const texture = useMemo(
+    () => buildTexture(sauce, toppings),
+    [sauce?.name, dough?.name, toppings.length]
+  );
 
   // Slow auto-rotation
   useFrame((_state, delta) => {

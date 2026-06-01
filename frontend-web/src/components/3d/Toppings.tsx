@@ -1,4 +1,6 @@
-import { useMemo } from 'react';
+import { useMemo, useRef } from 'react';
+import { useFrame } from '@react-three/fiber';
+import * as THREE from 'three';
 
 type Topping = { id: string; name: string };
 
@@ -19,9 +21,21 @@ function getToppingConfig(name: string) {
 
 function ToppingPiece({ position, config }: { position: [number, number, number]; config: ReturnType<typeof getToppingConfig> }) {
   const { shape, color, scale } = config;
+  const meshRef = useRef<THREE.Mesh>(null);
+
+  // Drop animation
+  useFrame((_state, delta) => {
+    if (meshRef.current) {
+      if (meshRef.current.position.y > position[1]) {
+        meshRef.current.position.y -= delta * 2;
+      } else {
+        meshRef.current.position.y = position[1];
+      }
+    }
+  });
 
   return (
-    <mesh position={position} castShadow>
+    <mesh ref={meshRef} position={[position[0], 2, position[2]]} castShadow>
       {shape === 'sphere' && <sphereGeometry args={[scale, 8, 8]} />}
       {shape === 'cylinder' && <cylinderGeometry args={[scale, scale, scale * 0.5, 16]} />}
       {shape === 'box' && <boxGeometry args={[scale, scale * 0.3, scale * 1.5]} />}

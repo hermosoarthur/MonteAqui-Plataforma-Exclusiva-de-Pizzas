@@ -122,7 +122,7 @@ body {
 .step.completed .step-number { background: var(--primary); border-color: var(--primary); color: white; }
 .step span { font-size: 0.7rem; color: var(--text-muted); }
 
-.builder-content { flex: 1; overflow-y: auto; padding-bottom: 120px; }
+.builder-content { flex: 1; overflow-y: auto; padding-bottom: 250px; }
 .builder-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1.5rem; }
 .builder-item-card { background: var(--panel-bg); border: 2px solid transparent; padding: 1rem; border-radius: 12px; cursor: pointer; position: relative; transition: 0.2s; }
 .builder-item-card.selected { border-color: var(--primary); background: rgba(249, 115, 22, 0.1); }

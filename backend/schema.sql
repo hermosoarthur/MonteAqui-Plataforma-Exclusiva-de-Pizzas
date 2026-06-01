@@ -151,3 +151,9 @@ CREATE TABLE favorites (
     entity_id UUID NOT NULL,
     UNIQUE(user_id, entity_type, entity_id)
 );
+
+-- Indexes for performance
+CREATE INDEX IF NOT EXISTS idx_addresses_location ON addresses USING GIST (location);
+CREATE INDEX IF NOT EXISTS idx_pizzerias_location ON pizzerias USING GIST (location);
+CREATE INDEX IF NOT EXISTS idx_orders_user_id ON orders(user_id);
+CREATE INDEX IF NOT EXISTS idx_orders_pizzeria_id ON orders(pizzeria_id);
